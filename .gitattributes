@@ -1,0 +1,8 @@
+# Preserve the original bytes for files checked by SHA256SUMS.txt.
+/notebooks/*.ipynb -text
+/AGENTS.md -text
+/CODEX_TASK.md -text
+/README.md -text
+/requirements.txt -text
+/scripts/verify_inputs.py -text
+/assignment/*.pdf binary
