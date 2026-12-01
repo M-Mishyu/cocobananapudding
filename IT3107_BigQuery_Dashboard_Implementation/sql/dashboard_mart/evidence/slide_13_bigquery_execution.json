@@ -1,0 +1,93 @@
+{
+  "project": "walmart-513512",
+  "location": "US",
+  "job_id": "it3107_slide13_20261201_221812_607050",
+  "capture_started_utc": "2026-12-01T22:18:12.607050+00:00",
+  "state": "DONE",
+  "statement_type": "SELECT",
+  "cache_hit": false,
+  "bytes_processed": 7782392,
+  "bytes_billed": 31457280,
+  "source_file": "evidence/slide13_source_preview.sql",
+  "executed_query_sha256": "a0fde1fa68e13854ac82f1bad288a234d57e9ab1de45428e605ae8c2fef3af81",
+  "recording_sha256": "59b23d11a31365996f56c7ab532fb739f7532c543ba1f6357c5402971b87c36a",
+  "result_rows": [
+    {
+      "date_key": "20150101",
+      "difference_usd": "0",
+      "estimated_sales_usd": "1827.93",
+      "observed_units": "849",
+      "reconstructed_receipts": "272",
+      "reconstructed_sales_lines": "706",
+      "sales_date": "2015-01-01",
+      "simulated_payment_events": "272",
+      "simulated_payment_usd": "1827.93"
+    },
+    {
+      "date_key": "20150102",
+      "difference_usd": "0",
+      "estimated_sales_usd": "2849.03",
+      "observed_units": "1298",
+      "reconstructed_receipts": "422",
+      "reconstructed_sales_lines": "1095",
+      "sales_date": "2015-01-02",
+      "simulated_payment_events": "422",
+      "simulated_payment_usd": "2849.03"
+    },
+    {
+      "date_key": "20150103",
+      "difference_usd": "0",
+      "estimated_sales_usd": "3138.26",
+      "observed_units": "1370",
+      "reconstructed_receipts": "442",
+      "reconstructed_sales_lines": "1147",
+      "sales_date": "2015-01-03",
+      "simulated_payment_events": "442",
+      "simulated_payment_usd": "3138.26"
+    },
+    {
+      "date_key": "20150104",
+      "difference_usd": "0",
+      "estimated_sales_usd": "4006.43",
+      "observed_units": "1799",
+      "reconstructed_receipts": "582",
+      "reconstructed_sales_lines": "1512",
+      "sales_date": "2015-01-04",
+      "simulated_payment_events": "582",
+      "simulated_payment_usd": "4006.43"
+    },
+    {
+      "date_key": "20150105",
+      "difference_usd": "0",
+      "estimated_sales_usd": "2772.84",
+      "observed_units": "1253",
+      "reconstructed_receipts": "406",
+      "reconstructed_sales_lines": "1055",
+      "sales_date": "2015-01-05",
+      "simulated_payment_events": "406",
+      "simulated_payment_usd": "2772.84"
+    },
+    {
+      "date_key": "20150106",
+      "difference_usd": "0",
+      "estimated_sales_usd": "2162.87",
+      "observed_units": "1049",
+      "reconstructed_receipts": "332",
+      "reconstructed_sales_lines": "863",
+      "sales_date": "2015-01-06",
+      "simulated_payment_events": "332",
+      "simulated_payment_usd": "2162.87"
+    },
+    {
+      "date_key": "20150107",
+      "difference_usd": "0",
+      "estimated_sales_usd": "1966.98",
+      "observed_units": "991",
+      "reconstructed_receipts": "317",
+      "reconstructed_sales_lines": "824",
+      "sales_date": "2015-01-07",
+      "simulated_payment_events": "317",
+      "simulated_payment_usd": "1966.98"
+    }
+  ]
+}

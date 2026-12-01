@@ -36,7 +36,15 @@ See [BigQuery IAM](https://docs.cloud.google.com/bigquery/docs/access-control) a
 
 ## Read-only validation result
 
-Eight independent preview checks passed against the live warehouse with the proposed view bodies inlined. The deployed-object checks remain pending. The preview checked 180 sales dates, 16,125 product-date rows, 720 date-method rows, 180 drill-across dates, 49 quality checks, payment share under a one-method filter, full-snapshot totals and an empty date window. Results had zero missing, unexpected or duplicate-grain rows. The reconciled total was 224,990 observed units, $470,911.46 estimated sales value and 72,633 simulated payments, with zero daily dollar differences. The [validation receipt](evidence/validation_receipt.json) records the job IDs, row counts and dry-run estimates.
+Ten read-only preview checks passed against the live warehouse with the proposed view bodies inlined. The healthy snapshot returned 57 ETL checks, including eight coverage checks pinned to the independently audited Dataset v2 counts, units and cents. The checks require 188,635 sales lines, 72,633 reconstructed sales receipts, 224,990 M5 observed units, 72,633 payment rows, 72,633 distinct payment receipts, 72,633 simulated payment events, and 47,091,146 cents on each side. Dollar estimates use M5 weekly listed prices. Receipts and tender events remain reconstructed and simulated respectively.
+
+Two regressions filtered the same live data through SELECT subqueries. Removing one matched receipt from both facts, or reading both facts as empty, left all five receipt-reconciliation checks passing. Each regression failed all eight coverage checks as intended and made the overall warehouse status unhealthy. Neither query modified a source row. Reconciliation shows that the two facts agree. The coverage checks show that their totals still match the approved snapshot. These checks detect losses against Dataset v2 totals and do not substitute for row fingerprints when exact content identity matters.
+
+The reconciled snapshot retains zero daily dollar differences. The [validation receipt](evidence/validation_receipt.json) contains job IDs, row counts and comparison results. The [actual Slide 13 execution capture](evidence/slide_13_bigquery_execution.cast) and [job receipt](evidence/slide_13_bigquery_execution.json) show a successful uncached BigQuery SELECT and seven result rows. The supplied PNG remains a presentation fallback.
+
+## Sandbox release gate
+
+Keep [retention SQL](02_retention_options.sql) outside any Sandbox release. Billing, backup and warehouse-owner approval remain separate. After separately approved view creation, verify the US location and dataset default with `bq show walmart-513512:dashboard_mart` and inspect `expirationTime` for each of the five views through `bq show walmart-513512:dashboard_mart.VIEW_NAME`. Record the effective TTL and compare it with the approved lifetime. Run `verify_dashboard.py --deployed` before publishing. The deployed checks have not run. The loss regressions remain inlined even in deployed mode so they cannot affect actual data.
 
 ## Rollback
 

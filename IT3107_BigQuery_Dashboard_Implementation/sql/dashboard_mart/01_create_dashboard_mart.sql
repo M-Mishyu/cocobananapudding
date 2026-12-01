@@ -153,8 +153,14 @@ employee_checks AS (
     (SELECT COUNTIF(Start_Date <= prior_end) FROM employee_intervals) AS overlapping_employee_versions
   FROM `walmart-513512.walmart_dw.Dim_Employee`
 ),
+-- Coverage targets below are from the independently audited, frozen Dataset v2 snapshot.
+-- The full facts must equal the CA_1 100-series contract for 2015-01-01 through 2015-06-29.
 sales_checks AS (
-  SELECT COUNTIF(s.Sales_Fact_ID IS NULL OR s.Sale_ID IS NULL) AS null_fact_id_or_receipt,
+  SELECT COUNT(*) AS snapshot_sales_lines,
+    COUNT(DISTINCT s.Sale_ID) AS snapshot_reconstructed_receipts,
+    COALESCE(SUM(s.Quantity), 0) AS snapshot_observed_units,
+    COALESCE(SUM(SAFE_CAST(ROUND(s.Sales_Amount * 100) AS INT64)), 0) AS snapshot_estimated_sales_cents,
+    COUNTIF(s.Sales_Fact_ID IS NULL OR s.Sale_ID IS NULL) AS null_fact_id_or_receipt,
     COUNT(s.Sales_Fact_ID) - COUNT(DISTINCT s.Sales_Fact_ID) AS duplicate_fact_id,
     COUNTIF(s.Date_Key IS NULL) AS null_date_fk,
     COUNTIF(s.Employee_SK IS NULL) AS null_employee_fk,
@@ -173,7 +179,11 @@ sales_checks AS (
   LEFT JOIN product_lookup k ON s.Product_Key = k.Product_Key
 ),
 payment_checks AS (
-  SELECT COUNTIF(p.Payment_Fact_ID IS NULL OR p.Sale_ID IS NULL) AS null_fact_id_or_receipt,
+  SELECT COUNT(*) AS snapshot_payment_rows,
+    COUNT(DISTINCT p.Sale_ID) AS snapshot_payment_receipts,
+    COALESCE(SUM(p.Payment_Count), 0) AS snapshot_simulated_payment_events,
+    COALESCE(SUM(SAFE_CAST(ROUND(p.Payment_Amount * 100) AS INT64)), 0) AS snapshot_simulated_payment_cents,
+    COUNTIF(p.Payment_Fact_ID IS NULL OR p.Sale_ID IS NULL) AS null_fact_id_or_receipt,
     COUNT(p.Payment_Fact_ID) - COUNT(DISTINCT p.Payment_Fact_ID) AS duplicate_fact_id,
     COUNTIF(p.Date_Key IS NULL) AS null_date_fk,
     COUNTIF(p.Employee_SK IS NULL) AS null_employee_fk,
@@ -251,6 +261,10 @@ checks AS (
   UNION ALL
   SELECT 'Fact_Sales' AS source_name, check_name, observed_count, expected_count
   FROM sales_checks CROSS JOIN UNNEST([
+    STRUCT('snapshot_sales_lines' AS check_name, snapshot_sales_lines AS observed_count, 188635 AS expected_count),
+    STRUCT('snapshot_reconstructed_receipts' AS check_name, snapshot_reconstructed_receipts AS observed_count, 72633 AS expected_count),
+    STRUCT('snapshot_observed_units' AS check_name, snapshot_observed_units AS observed_count, 224990 AS expected_count),
+    STRUCT('snapshot_estimated_sales_cents' AS check_name, snapshot_estimated_sales_cents AS observed_count, 47091146 AS expected_count),
     STRUCT('null_fact_id_or_receipt' AS check_name, null_fact_id_or_receipt AS observed_count, 0 AS expected_count),
     STRUCT('duplicate_fact_id' AS check_name, duplicate_fact_id AS observed_count, 0 AS expected_count),
     STRUCT('null_date_fk' AS check_name, null_date_fk AS observed_count, 0 AS expected_count),
@@ -268,6 +282,10 @@ checks AS (
   UNION ALL
   SELECT 'Fact_Payment' AS source_name, check_name, observed_count, expected_count
   FROM payment_checks CROSS JOIN UNNEST([
+    STRUCT('snapshot_payment_rows' AS check_name, snapshot_payment_rows AS observed_count, 72633 AS expected_count),
+    STRUCT('snapshot_payment_receipts' AS check_name, snapshot_payment_receipts AS observed_count, 72633 AS expected_count),
+    STRUCT('snapshot_simulated_payment_events' AS check_name, snapshot_simulated_payment_events AS observed_count, 72633 AS expected_count),
+    STRUCT('snapshot_simulated_payment_cents' AS check_name, snapshot_simulated_payment_cents AS observed_count, 47091146 AS expected_count),
     STRUCT('null_fact_id_or_receipt' AS check_name, null_fact_id_or_receipt AS observed_count, 0 AS expected_count),
     STRUCT('duplicate_fact_id' AS check_name, duplicate_fact_id AS observed_count, 0 AS expected_count),
     STRUCT('null_date_fk' AS check_name, null_date_fk AS observed_count, 0 AS expected_count),

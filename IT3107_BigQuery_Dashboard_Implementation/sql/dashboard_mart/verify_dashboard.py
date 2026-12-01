@@ -13,6 +13,11 @@ ROOT = Path(__file__).resolve().parent
 PROJECT = "walmart-513512"
 MART = f"{PROJECT}.dashboard_mart"
 LOCATION = "US"
+WAREHOUSE = f"{PROJECT}.walmart_dw"
+QUALITY_FIXTURES = {
+    "v_etl_quality_missing_matching_receipt": "Sale_ID IS DISTINCT FROM (SELECT sale_id FROM removed_receipt)",
+    "v_etl_quality_empty_facts": "FALSE",
+}
 VIEW_PATTERN = re.compile(
     rf"CREATE VIEW {re.escape(chr(96) + MART)}\.(v_\w+){chr(96)}\s+"
     r"OPTIONS\(description = '[^']*'\) AS\s+(.*?);",
@@ -29,6 +34,13 @@ REQUIRED_VIEWS = {
 
 def render_query(path, bodies, deployed):
     def source(name):
+        if name in QUALITY_FIXTURES:
+            body = bodies["v_etl_quality"]
+            for table in ("Fact_Sales", "Fact_Payment"):
+                relation = f"{chr(96)}{WAREHOUSE}.{table}{chr(96)}"
+                filtered = f"(SELECT * FROM {relation} WHERE {QUALITY_FIXTURES[name]})"
+                body = body.replace(relation, filtered)
+            return f"(\n{body}\n)"
         if name not in bodies:
             raise ValueError(f"Unknown candidate view {name}")
         if deployed:
