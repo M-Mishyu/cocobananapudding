@@ -1,0 +1,459 @@
+{
+  "project": "walmart-513512",
+  "location": "US",
+  "run_utc": "2026-12-01T16:08:38.408160+00:00",
+  "mode": "inlined_candidate_selects",
+  "dry_run_only": false,
+  "bytes_billed_cap_per_select": 134217728,
+  "failed": [],
+  "checks": [
+    {
+      "name": "date_drill_across",
+      "dry_run_bytes": 9291472,
+      "job_id": "it3107_dashboard_20261201_160838_408160_date_drill_across",
+      "result": {
+        "actual_rows": "180",
+        "duplicate_grain_groups": "0",
+        "expected_rows": "180",
+        "missing_rows": "0",
+        "unexpected_rows": "0"
+      },
+      "passed": true
+    },
+    {
+      "name": "empty_date_window",
+      "dry_run_bytes": 2093024,
+      "job_id": "it3107_dashboard_20261201_160838_408160_empty_date_window",
+      "result": {
+        "actual_rows": "0",
+        "duplicate_grain_groups": "0",
+        "expected_rows": "0",
+        "missing_rows": "0",
+        "unexpected_rows": "0"
+      },
+      "passed": true
+    },
+    {
+      "name": "etl_quality",
+      "dry_run_bytes": 16146613,
+      "job_id": "it3107_dashboard_20261201_160838_408160_etl_quality",
+      "result": {
+        "actual_rows": "57",
+        "duplicate_grain_groups": "0",
+        "expected_rows": "57",
+        "missing_rows": "0",
+        "unexpected_rows": "0"
+      },
+      "passed": true
+    },
+    {
+      "name": "etl_quality_empty_facts",
+      "dry_run_bytes": 6525,
+      "job_id": "it3107_dashboard_20261201_160838_408160_etl_quality_empty_facts",
+      "result": {
+        "actual_rows": "8",
+        "duplicate_grain_groups": "0",
+        "expected_rows": "8",
+        "failed_coverage_checks": [
+          {
+            "check_name": "snapshot_payment_receipts",
+            "expected_count": "72633",
+            "observed_count": "0",
+            "passed": "false",
+            "source_name": "Fact_Payment"
+          },
+          {
+            "check_name": "snapshot_payment_rows",
+            "expected_count": "72633",
+            "observed_count": "0",
+            "passed": "false",
+            "source_name": "Fact_Payment"
+          },
+          {
+            "check_name": "snapshot_simulated_payment_cents",
+            "expected_count": "47091146",
+            "observed_count": "0",
+            "passed": "false",
+            "source_name": "Fact_Payment"
+          },
+          {
+            "check_name": "snapshot_simulated_payment_events",
+            "expected_count": "72633",
+            "observed_count": "0",
+            "passed": "false",
+            "source_name": "Fact_Payment"
+          },
+          {
+            "check_name": "snapshot_estimated_sales_cents",
+            "expected_count": "47091146",
+            "observed_count": "0",
+            "passed": "false",
+            "source_name": "Fact_Sales"
+          },
+          {
+            "check_name": "snapshot_observed_units",
+            "expected_count": "224990",
+            "observed_count": "0",
+            "passed": "false",
+            "source_name": "Fact_Sales"
+          },
+          {
+            "check_name": "snapshot_reconstructed_receipts",
+            "expected_count": "72633",
+            "observed_count": "0",
+            "passed": "false",
+            "source_name": "Fact_Sales"
+          },
+          {
+            "check_name": "snapshot_sales_lines",
+            "expected_count": "188635",
+            "observed_count": "0",
+            "passed": "false",
+            "source_name": "Fact_Sales"
+          }
+        ],
+        "missing_rows": "0",
+        "passing_receipt_reconciliation_checks": "5",
+        "quality_summary": {
+          "all_checks_passed": "false",
+          "check_count": "57"
+        },
+        "unexpected_rows": "0"
+      },
+      "passed": true
+    },
+    {
+      "name": "etl_quality_missing_matching_receipt",
+      "dry_run_bytes": 16146613,
+      "job_id": "it3107_dashboard_20261201_160838_408160_etl_quality_missing_matching_receipt",
+      "result": {
+        "actual_rows": "8",
+        "duplicate_grain_groups": "0",
+        "expected_rows": "8",
+        "failed_coverage_checks": [
+          {
+            "check_name": "snapshot_payment_receipts",
+            "expected_count": "72633",
+            "observed_count": "72632",
+            "passed": "false",
+            "source_name": "Fact_Payment"
+          },
+          {
+            "check_name": "snapshot_payment_rows",
+            "expected_count": "72633",
+            "observed_count": "72632",
+            "passed": "false",
+            "source_name": "Fact_Payment"
+          },
+          {
+            "check_name": "snapshot_simulated_payment_cents",
+            "expected_count": "47091146",
+            "observed_count": "47090450",
+            "passed": "false",
+            "source_name": "Fact_Payment"
+          },
+          {
+            "check_name": "snapshot_simulated_payment_events",
+            "expected_count": "72633",
+            "observed_count": "72632",
+            "passed": "false",
+            "source_name": "Fact_Payment"
+          },
+          {
+            "check_name": "snapshot_estimated_sales_cents",
+            "expected_count": "47091146",
+            "observed_count": "47090450",
+            "passed": "false",
+            "source_name": "Fact_Sales"
+          },
+          {
+            "check_name": "snapshot_observed_units",
+            "expected_count": "224990",
+            "observed_count": "224986",
+            "passed": "false",
+            "source_name": "Fact_Sales"
+          },
+          {
+            "check_name": "snapshot_reconstructed_receipts",
+            "expected_count": "72633",
+            "observed_count": "72632",
+            "passed": "false",
+            "source_name": "Fact_Sales"
+          },
+          {
+            "check_name": "snapshot_sales_lines",
+            "expected_count": "188635",
+            "observed_count": "188632",
+            "passed": "false",
+            "source_name": "Fact_Sales"
+          }
+        ],
+        "missing_rows": "0",
+        "passing_receipt_reconciliation_checks": "5",
+        "quality_summary": {
+          "all_checks_passed": "false",
+          "check_count": "57"
+        },
+        "unexpected_rows": "0"
+      },
+      "passed": true
+    },
+    {
+      "name": "payment_mix_daily",
+      "dry_run_bytes": 2327215,
+      "job_id": "it3107_dashboard_20261201_160838_408160_payment_mix_daily",
+      "result": {
+        "actual_rows": "720",
+        "duplicate_grain_groups": "0",
+        "expected_rows": "720",
+        "missing_rows": "0",
+        "unexpected_rows": "0"
+      },
+      "passed": true
+    },
+    {
+      "name": "payment_mix_period",
+      "dry_run_bytes": 2327215,
+      "job_id": "it3107_dashboard_20261201_160838_408160_payment_mix_period",
+      "result": {
+        "actual_rows": "1",
+        "duplicate_grain_groups": "0",
+        "expected_rows": "1",
+        "missing_rows": "0",
+        "unexpected_rows": "0"
+      },
+      "passed": true
+    },
+    {
+      "name": "product_performance",
+      "dry_run_bytes": 6042166,
+      "job_id": "it3107_dashboard_20261201_160838_408160_product_performance",
+      "result": {
+        "actual_rows": "16125",
+        "duplicate_grain_groups": "0",
+        "expected_rows": "16125",
+        "missing_rows": "0",
+        "unexpected_rows": "0"
+      },
+      "passed": true
+    },
+    {
+      "name": "sales_daily",
+      "dry_run_bytes": 7548280,
+      "job_id": "it3107_dashboard_20261201_160838_408160_sales_daily",
+      "result": {
+        "actual_rows": "180",
+        "duplicate_grain_groups": "0",
+        "expected_rows": "180",
+        "missing_rows": "0",
+        "unexpected_rows": "0"
+      },
+      "passed": true
+    },
+    {
+      "name": "snapshot_rollups",
+      "dry_run_bytes": 7782392,
+      "job_id": "it3107_dashboard_20261201_160838_408160_snapshot_rollups",
+      "result": {
+        "actual_rows": "1",
+        "duplicate_grain_groups": "0",
+        "expected_rows": "1",
+        "missing_rows": "0",
+        "unexpected_rows": "0"
+      },
+      "passed": true
+    },
+    {
+      "name": "prototype_evidence",
+      "dry_run_bytes": 9874781,
+      "job_id": "it3107_dashboard_20261201_160838_408160_prototype_evidence",
+      "result": {
+        "demo": [
+          {
+            "date_key": "20150101",
+            "difference_usd": "0",
+            "estimated_sales_usd": "1827.93",
+            "observed_units": "849",
+            "reconstructed_receipts": "272",
+            "reconstructed_sales_lines": "706",
+            "sales_date": "2015-01-01",
+            "simulated_payment_events": "272",
+            "simulated_payment_usd": "1827.93"
+          },
+          {
+            "date_key": "20150102",
+            "difference_usd": "0",
+            "estimated_sales_usd": "2849.03",
+            "observed_units": "1298",
+            "reconstructed_receipts": "422",
+            "reconstructed_sales_lines": "1095",
+            "sales_date": "2015-01-02",
+            "simulated_payment_events": "422",
+            "simulated_payment_usd": "2849.03"
+          },
+          {
+            "date_key": "20150103",
+            "difference_usd": "0",
+            "estimated_sales_usd": "3138.26",
+            "observed_units": "1370",
+            "reconstructed_receipts": "442",
+            "reconstructed_sales_lines": "1147",
+            "sales_date": "2015-01-03",
+            "simulated_payment_events": "442",
+            "simulated_payment_usd": "3138.26"
+          },
+          {
+            "date_key": "20150104",
+            "difference_usd": "0",
+            "estimated_sales_usd": "4006.43",
+            "observed_units": "1799",
+            "reconstructed_receipts": "582",
+            "reconstructed_sales_lines": "1512",
+            "sales_date": "2015-01-04",
+            "simulated_payment_events": "582",
+            "simulated_payment_usd": "4006.43"
+          },
+          {
+            "date_key": "20150105",
+            "difference_usd": "0",
+            "estimated_sales_usd": "2772.84",
+            "observed_units": "1253",
+            "reconstructed_receipts": "406",
+            "reconstructed_sales_lines": "1055",
+            "sales_date": "2015-01-05",
+            "simulated_payment_events": "406",
+            "simulated_payment_usd": "2772.84"
+          },
+          {
+            "date_key": "20150106",
+            "difference_usd": "0",
+            "estimated_sales_usd": "2162.87",
+            "observed_units": "1049",
+            "reconstructed_receipts": "332",
+            "reconstructed_sales_lines": "863",
+            "sales_date": "2015-01-06",
+            "simulated_payment_events": "332",
+            "simulated_payment_usd": "2162.87"
+          },
+          {
+            "date_key": "20150107",
+            "difference_usd": "0",
+            "estimated_sales_usd": "1966.98",
+            "observed_units": "991",
+            "reconstructed_receipts": "317",
+            "reconstructed_sales_lines": "824",
+            "sales_date": "2015-01-07",
+            "simulated_payment_events": "317",
+            "simulated_payment_usd": "1966.98"
+          }
+        ],
+        "monthly": [
+          {
+            "days": "31",
+            "estimated_sales_usd": "77619.39",
+            "month_start": "2015-01-01",
+            "observed_units": "37939"
+          },
+          {
+            "days": "28",
+            "estimated_sales_usd": "69858.43",
+            "month_start": "2015-02-01",
+            "observed_units": "33586"
+          },
+          {
+            "days": "31",
+            "estimated_sales_usd": "79660.45",
+            "month_start": "2015-03-01",
+            "observed_units": "37813"
+          },
+          {
+            "days": "30",
+            "estimated_sales_usd": "79465.87",
+            "month_start": "2015-04-01",
+            "observed_units": "37679"
+          },
+          {
+            "days": "31",
+            "estimated_sales_usd": "88562.23",
+            "month_start": "2015-05-01",
+            "observed_units": "40973"
+          },
+          {
+            "days": "29",
+            "estimated_sales_usd": "75745.09",
+            "month_start": "2015-06-01",
+            "observed_units": "37000"
+          }
+        ],
+        "payment_methods": [
+          {
+            "payment_method": "credit_card",
+            "payment_method_key": "2",
+            "simulated_payment_events": "31496",
+            "simulated_payment_usd": "204800.98"
+          },
+          {
+            "payment_method": "debit_card",
+            "payment_method_key": "3",
+            "simulated_payment_events": "18018",
+            "simulated_payment_usd": "116633.36"
+          },
+          {
+            "payment_method": "cash",
+            "payment_method_key": "1",
+            "simulated_payment_events": "15927",
+            "simulated_payment_usd": "103151.72"
+          },
+          {
+            "payment_method": "digital_wallet",
+            "payment_method_key": "4",
+            "simulated_payment_events": "7192",
+            "simulated_payment_usd": "46325.4"
+          }
+        ],
+        "summary": {
+          "days": "180",
+          "estimated_sales_usd": "470911.46",
+          "mismatch_days": "0",
+          "observed_units": "224990",
+          "reconstructed_receipts": "72633",
+          "reconstructed_sales_lines": "188635",
+          "simulated_payment_events": "72633",
+          "simulated_payment_usd": "470911.46"
+        },
+        "top_products": [
+          {
+            "estimated_sales_usd": "12849.36",
+            "observed_units": "8682",
+            "product_key": "25",
+            "product_name": "FOODS_3_090"
+          },
+          {
+            "estimated_sales_usd": "13475.28",
+            "observed_units": "8021",
+            "product_key": "57",
+            "product_name": "FOODS_3_586"
+          },
+          {
+            "estimated_sales_usd": "39287.22",
+            "observed_units": "7889",
+            "product_key": "27",
+            "product_name": "FOODS_3_120"
+          },
+          {
+            "estimated_sales_usd": "11244.86",
+            "observed_units": "7117",
+            "product_key": "32",
+            "product_name": "FOODS_3_252"
+          },
+          {
+            "estimated_sales_usd": "16212.5",
+            "observed_units": "6485",
+            "product_key": "34",
+            "product_name": "FOODS_3_282"
+          }
+        ]
+      }
+    }
+  ]
+}

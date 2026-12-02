@@ -1,0 +1,76 @@
+{
+  "project": "walmart-513512",
+  "dataset": "walmart_dw",
+  "location": "US",
+  "observed_client_date": "2026-12-01",
+  "billing_enabled": false,
+  "billing_account_linked": false,
+  "default_table_expiration_ms": 5184000000,
+  "default_partition_expiration_ms": 5184000000,
+  "max_time_travel_hours": 168,
+  "objects": [
+    {
+      "object": "Dim_Date",
+      "type": "TABLE",
+      "createdUtc": "2026-11-03T12:22:52.7090000Z",
+      "expiresUtc": "2027-01-02T12:22:52.7090000Z",
+      "ttlDays": 60
+    },
+    {
+      "object": "Dim_Employee",
+      "type": "TABLE",
+      "createdUtc": "2026-11-03T12:24:49.3710000Z",
+      "expiresUtc": "2027-01-02T12:24:49.3710000Z",
+      "ttlDays": 60
+    },
+    {
+      "object": "Dim_Payment_Method",
+      "type": "TABLE",
+      "createdUtc": "2026-11-03T12:25:44.4590000Z",
+      "expiresUtc": "2027-01-02T12:25:44.4590000Z",
+      "ttlDays": 60
+    },
+    {
+      "object": "Dim_Product",
+      "type": "TABLE",
+      "createdUtc": "2026-11-03T12:26:23.4950000Z",
+      "expiresUtc": "2027-01-02T12:26:23.4950000Z",
+      "ttlDays": 60
+    },
+    {
+      "object": "Fact_Payment",
+      "type": "TABLE",
+      "createdUtc": "2026-11-03T12:27:55.3120000Z",
+      "expiresUtc": "2027-01-02T12:27:55.3120000Z",
+      "ttlDays": 60
+    },
+    {
+      "object": "Fact_Payment_clustered",
+      "type": "TABLE",
+      "createdUtc": "2026-11-03T12:35:58.6050000Z",
+      "expiresUtc": "2027-01-02T12:35:58.6050000Z",
+      "ttlDays": 60
+    },
+    {
+      "object": "Fact_Sales",
+      "type": "TABLE",
+      "createdUtc": "2026-11-03T12:27:13.3260000Z",
+      "expiresUtc": "2027-01-02T12:27:13.3260000Z",
+      "ttlDays": 60
+    },
+    {
+      "object": "Fact_Sales_clustered",
+      "type": "TABLE",
+      "createdUtc": "2026-11-03T12:35:56.2710000Z",
+      "expiresUtc": "2027-01-02T12:35:56.2710000Z",
+      "ttlDays": 60
+    },
+    {
+      "object": "v_employee_month",
+      "type": "VIEW",
+      "createdUtc": "2026-11-03T12:39:58.8290000Z",
+      "expiresUtc": "2027-01-02T12:39:58.8290000Z",
+      "ttlDays": 60
+    }
+  ]
+}
