@@ -1,0 +1,401 @@
+{
+  "project": "walmart-513512",
+  "dataset": "walmart-513512.dashboard_mart",
+  "location": "US",
+  "reviewed_view_commit": "30fc6e76fd5c553e02c7e2b946601fb9f491a918",
+  "source_snapshot": "Dataset v2, CA_1, 100 selected item series, 2015-01-01 through 2015-06-29",
+  "started_utc": "2026-12-01T22:55:07.316130+00:00",
+  "validated_utc": "2026-12-01T22:56:11.917674+00:00",
+  "query_policy": "GoogleSQL SELECT only, no configured destination, 128 MiB max billed per query",
+  "encoding": "UTF-8, CSV with one header row, dates as ISO YYYY-MM-DD, schema recorded per CSV",
+  "source_provenance": {
+    "units": "Observed M5 product unit counts",
+    "amount": "Estimate using M5 weekly listed prices",
+    "receipts": "Reconstructed",
+    "tenders_and_payments": "Simulated"
+  },
+  "reference_query": {
+    "job_id": "it3107_dashboard_export_20261201_225507_316130_independent_reconciliation",
+    "statement_type": "SELECT",
+    "query": "WITH\nsource_sales AS (\n  SELECT Date_Key AS date_key, SUM(Quantity) AS observed_units, COUNT(*) AS reconstructed_sales_lines,\n    COUNT(DISTINCT Sale_ID) AS reconstructed_receipts,\n    SUM(ROUND(CAST(Sales_Amount AS NUMERIC), 2)) AS estimated_sales_usd\n  FROM `walmart-513512.walmart_dw.Fact_Sales` WHERE Date_Key BETWEEN 20150101 AND 20150629 GROUP BY date_key\n),\nsource_payments AS (\n  SELECT Date_Key AS date_key, SUM(Payment_Count) AS simulated_payment_events,\n    SUM(ROUND(CAST(Payment_Amount AS NUMERIC), 2)) AS simulated_payment_usd\n  FROM `walmart-513512.walmart_dw.Fact_Payment` WHERE Date_Key BETWEEN 20150101 AND 20150629 GROUP BY date_key\n),\nproducts AS (\n  SELECT s.Product_Key AS product_key, d.Product_ID AS product_id, d.Product_Name AS product_name,\n    SUM(s.Quantity) AS observed_units, COUNT(*) AS reconstructed_sales_lines,\n    SUM(ROUND(CAST(s.Sales_Amount AS NUMERIC), 2)) AS estimated_sales_usd\n  FROM `walmart-513512.walmart_dw.Fact_Sales` s JOIN `walmart-513512.walmart_dw.Dim_Product` d USING(Product_Key)\n  WHERE s.Date_Key BETWEEN 20150101 AND 20150629\n  GROUP BY product_key, product_id, product_name\n),\nmethods AS (\n  SELECT p.Payment_Method_Key AS payment_method_key, m.Payment_Method AS payment_method,\n    SUM(p.Payment_Count) AS simulated_payment_events, SUM(ROUND(CAST(p.Payment_Amount AS NUMERIC), 2)) AS simulated_payment_usd\n  FROM `walmart-513512.walmart_dw.Fact_Payment` p JOIN `walmart-513512.walmart_dw.Dim_Payment_Method` m USING(Payment_Method_Key)\n  WHERE p.Date_Key BETWEEN 20150101 AND 20150629\n  GROUP BY payment_method_key,payment_method\n),\nactual_quality AS (\n  SELECT COUNT(*) AS check_rows, COUNT(DISTINCT TO_JSON_STRING(STRUCT(source_name, check_name))) AS distinct_checks,\n    COUNTIF(passed IS DISTINCT FROM TRUE) AS failed, SUM(observed_count) AS observed_sum,\n    SUM(expected_count) AS expected_sum\n  FROM `walmart-513512.dashboard_mart.v_etl_quality`\n)\nSELECT STRUCT(\n    (SELECT COUNT(*) FROM `walmart-513512.dashboard_mart.v_sales_daily`) AS v_sales_daily,\n    (SELECT COUNT(*) FROM `walmart-513512.dashboard_mart.v_product_performance_daily`) AS v_product_performance_daily,\n    (SELECT COUNT(*) FROM `walmart-513512.dashboard_mart.v_payment_method_mix_daily`) AS v_payment_method_mix_daily,\n    (SELECT COUNT(*) FROM `walmart-513512.dashboard_mart.v_date_drill_across`) AS v_date_drill_across,\n    (SELECT COUNT(*) FROM `walmart-513512.dashboard_mart.v_etl_quality`) AS v_etl_quality) AS deployed_counts,\n  ARRAY(SELECT AS STRUCT d.Full_Date AS sales_date,s.* FROM source_sales s\n    JOIN `walmart-513512.walmart_dw.Dim_Date` d ON s.date_key = d.Date_Key ORDER BY date_key) AS source_sales_by_day,\n  ARRAY(SELECT AS STRUCT * FROM source_payments ORDER BY date_key) AS source_payments_by_day,\n  ARRAY(SELECT AS STRUCT * FROM products ORDER BY product_key) AS source_sales_by_product,\n  ARRAY(SELECT AS STRUCT * FROM methods ORDER BY payment_method_key) AS source_payments_by_method,\n  ARRAY(SELECT AS STRUCT p.Payment_Method_Key AS payment_method_key, SUM(p.Payment_Count) AS events\n    FROM `walmart-513512.walmart_dw.Fact_Payment` p WHERE Date_Key BETWEEN 20150101 AND 20150107\n    GROUP BY payment_method_key ORDER BY payment_method_key) AS demo_week_payment_mix,\n  (SELECT AS STRUCT * FROM actual_quality) AS actual_quality",
+    "query_sha256": "e185c504b91e0f9c90159d87eb91fd01db24e649d5a7ce0279c5c64076505e0a",
+    "job_end_utc": "2026-12-01T22:56:06.960000+00:00",
+    "exported_utc": "2026-12-01T22:56:11.840112+00:00",
+    "dry_run_bytes": 16146613,
+    "processed_bytes": 16146613,
+    "billed_bytes": 62914560,
+    "cache_hit": false,
+    "max_rows_requested": 2
+  },
+  "exports": {
+    "v_sales_daily": {
+      "job_id": "it3107_dashboard_export_20261201_225153_801560_v_sales_daily",
+      "statement_type": "SELECT",
+      "query": "SELECT sales_date, date_key, observed_units, reconstructed_sales_lines, reconstructed_receipts, estimated_sales_usd\nFROM `walmart-513512.dashboard_mart.v_sales_daily`\nORDER BY date_key",
+      "query_sha256": "fa038e5067de2ebaef2367a72a8ac6653d231d5a5826a2fb3344143ab7fd986e",
+      "job_end_utc": "2026-12-01T22:52:11.206000+00:00",
+      "exported_utc": "2026-12-01T22:55:23.696174+00:00",
+      "dry_run_bytes": 6039200,
+      "processed_bytes": 6039200,
+      "billed_bytes": 20971520,
+      "cache_hit": false,
+      "max_rows_requested": 181,
+      "job_result_total_rows": 180,
+      "result_pages_read": 1,
+      "csv_extraction_method": "Paged BigQuery job results serialized to UTF-8 CSV",
+      "view": "walmart-513512.dashboard_mart.v_sales_daily",
+      "file": "v_sales_daily.csv",
+      "bytes": 7524,
+      "sha256": "a328618a7754a7ea203e46adcf11a5a058bb6688b8705dfff110024bc2e699ec",
+      "extracted_rows": 180,
+      "required_rows": 180,
+      "unique_key_columns": [
+        "date_key"
+      ],
+      "schema": [
+        {
+          "name": "sales_date",
+          "bigquery_type": "DATE"
+        },
+        {
+          "name": "date_key",
+          "bigquery_type": "INTEGER"
+        },
+        {
+          "name": "observed_units",
+          "bigquery_type": "INTEGER"
+        },
+        {
+          "name": "reconstructed_sales_lines",
+          "bigquery_type": "INTEGER"
+        },
+        {
+          "name": "reconstructed_receipts",
+          "bigquery_type": "INTEGER"
+        },
+        {
+          "name": "estimated_sales_usd",
+          "bigquery_type": "NUMERIC"
+        }
+      ],
+      "view_definition_sha256": "3daee409e9cec4d3d6fde538bcf1cb98fd5142917652a7b4e39d5cab024d9ac7",
+      "view_expiration_utc": "2027-01-30T22:36:49.925000+00:00",
+      "deployed_count_rows": 180,
+      "count_verification_job_id": "it3107_dashboard_export_20261201_225507_316130_independent_reconciliation",
+      "extraction_complete": true,
+      "types_and_keys_verified": true,
+      "validated_totals": {
+        "observed_units": 224990,
+        "reconstructed_sales_lines": 188635,
+        "reconstructed_receipts": 72633,
+        "estimated_sales_usd": "470911.46"
+      },
+      "aggregate_validation": "Every date and all sales measures match independent Fact_Sales and Dim_Date aggregation.",
+      "null_fields_in_csv": 0,
+      "utc_offset": "UTC timestamps"
+    },
+    "v_product_performance_daily": {
+      "job_id": "it3107_dashboard_export_20261201_225153_801560_v_product_performance_daily",
+      "statement_type": "SELECT",
+      "query": "SELECT sales_date, date_key, product_key, product_id, product_name, observed_units, reconstructed_sales_lines, estimated_sales_usd\nFROM `walmart-513512.dashboard_mart.v_product_performance_daily`\nORDER BY date_key, product_key",
+      "query_sha256": "11de2207fcbc519937753f6035b66ebadd14c648a96257579f35571cb91fecbc",
+      "job_end_utc": "2026-12-01T22:52:11.266000+00:00",
+      "exported_utc": "2026-12-01T22:55:23.665995+00:00",
+      "dry_run_bytes": 6042166,
+      "processed_bytes": 6042166,
+      "billed_bytes": 31457280,
+      "cache_hit": false,
+      "max_rows_requested": 16126,
+      "job_result_total_rows": 16125,
+      "result_pages_read": 6,
+      "csv_extraction_method": "Paged BigQuery job results serialized to UTF-8 CSV",
+      "view": "walmart-513512.dashboard_mart.v_product_performance_daily",
+      "file": "v_product_performance_daily.csv",
+      "bytes": 782654,
+      "sha256": "2bd9303ef982c75c6a0878a0975a81e37971a15960561961acf83d7f2521f095",
+      "extracted_rows": 16125,
+      "required_rows": 16125,
+      "unique_key_columns": [
+        "date_key",
+        "product_key"
+      ],
+      "schema": [
+        {
+          "name": "sales_date",
+          "bigquery_type": "DATE"
+        },
+        {
+          "name": "date_key",
+          "bigquery_type": "INTEGER"
+        },
+        {
+          "name": "product_key",
+          "bigquery_type": "INTEGER"
+        },
+        {
+          "name": "product_id",
+          "bigquery_type": "INTEGER"
+        },
+        {
+          "name": "product_name",
+          "bigquery_type": "STRING"
+        },
+        {
+          "name": "observed_units",
+          "bigquery_type": "INTEGER"
+        },
+        {
+          "name": "reconstructed_sales_lines",
+          "bigquery_type": "INTEGER"
+        },
+        {
+          "name": "estimated_sales_usd",
+          "bigquery_type": "NUMERIC"
+        }
+      ],
+      "view_definition_sha256": "28399209840b5680ab4898ef5aa7582471d551908ffa3277cc0d92a2b57d0eef",
+      "view_expiration_utc": "2027-01-30T22:37:04.570000+00:00",
+      "deployed_count_rows": 16125,
+      "count_verification_job_id": "it3107_dashboard_export_20261201_225507_316130_independent_reconciliation",
+      "extraction_complete": true,
+      "types_and_keys_verified": true,
+      "validated_totals": {
+        "observed_units": 224990,
+        "reconstructed_sales_lines": 188635,
+        "estimated_sales_usd": "470911.46"
+      },
+      "aggregate_validation": "All 100 product totals and labels match Fact_Sales joined to Dim_Product. Every date rolls up to sales.",
+      "null_fields_in_csv": 0,
+      "utc_offset": "UTC timestamps"
+    },
+    "v_payment_method_mix_daily": {
+      "job_id": "it3107_dashboard_export_20261201_225153_801560_v_payment_method_mix_daily",
+      "statement_type": "SELECT",
+      "query": "SELECT sales_date, date_key, payment_method_key, payment_method, simulated_payment_events, simulated_payment_usd, daily_event_share\nFROM `walmart-513512.dashboard_mart.v_payment_method_mix_daily`\nORDER BY date_key, payment_method_key",
+      "query_sha256": "2dd19e98bdfc0695b981026ffe1b4ff7af40bb3c615bf92fd0ecefc7c893fe8c",
+      "job_end_utc": "2026-12-01T22:52:30.554000+00:00",
+      "exported_utc": "2026-12-01T22:55:38.777758+00:00",
+      "dry_run_bytes": 2327215,
+      "processed_bytes": 2327215,
+      "billed_bytes": 31457280,
+      "cache_hit": false,
+      "max_rows_requested": 721,
+      "job_result_total_rows": 720,
+      "result_pages_read": 1,
+      "csv_extraction_method": "Paged BigQuery job results serialized to UTF-8 CSV",
+      "view": "walmart-513512.dashboard_mart.v_payment_method_mix_daily",
+      "file": "v_payment_method_mix_daily.csv",
+      "bytes": 39746,
+      "sha256": "dc8c6225dea52c485ad41f68314da4e5f66dc77ddcdb0509a0e71243cba00cf6",
+      "extracted_rows": 720,
+      "required_rows": 720,
+      "unique_key_columns": [
+        "date_key",
+        "payment_method_key"
+      ],
+      "schema": [
+        {
+          "name": "sales_date",
+          "bigquery_type": "DATE"
+        },
+        {
+          "name": "date_key",
+          "bigquery_type": "INTEGER"
+        },
+        {
+          "name": "payment_method_key",
+          "bigquery_type": "INTEGER"
+        },
+        {
+          "name": "payment_method",
+          "bigquery_type": "STRING"
+        },
+        {
+          "name": "simulated_payment_events",
+          "bigquery_type": "INTEGER"
+        },
+        {
+          "name": "simulated_payment_usd",
+          "bigquery_type": "NUMERIC"
+        },
+        {
+          "name": "daily_event_share",
+          "bigquery_type": "NUMERIC"
+        }
+      ],
+      "view_definition_sha256": "ffb58ec9cc72e1c90880a619f70f60b224780c16b2846372202a0882badfa8e8",
+      "view_expiration_utc": "2027-01-30T22:37:20.651000+00:00",
+      "deployed_count_rows": 720,
+      "count_verification_job_id": "it3107_dashboard_export_20261201_225507_316130_independent_reconciliation",
+      "extraction_complete": true,
+      "types_and_keys_verified": true,
+      "validated_totals": {
+        "simulated_payment_events": 72633,
+        "simulated_payment_usd": "470911.46"
+      },
+      "aggregate_validation": "All four method totals match Fact_Payment and Dim_Payment_Method. Every date and all 720 daily event ratios reconcile.",
+      "null_fields_in_csv": 0,
+      "utc_offset": "UTC timestamps"
+    },
+    "v_date_drill_across": {
+      "job_id": "it3107_dashboard_export_20261201_225323_041563_v_date_drill_across",
+      "statement_type": "SELECT",
+      "query": "SELECT sales_date, date_key, observed_units, reconstructed_sales_lines, reconstructed_receipts, estimated_sales_usd, simulated_payment_events, simulated_payment_usd, difference_usd\nFROM `walmart-513512.dashboard_mart.v_date_drill_across`\nORDER BY date_key",
+      "query_sha256": "2c8c87f9c111a895b91f9fe81a637617539f2907fb2766ff44bbd6b493b78370",
+      "job_end_utc": "2026-12-01T22:54:01.790000+00:00",
+      "exported_utc": "2026-12-01T22:55:43.781072+00:00",
+      "dry_run_bytes": 7782392,
+      "processed_bytes": 7782392,
+      "billed_bytes": 31457280,
+      "cache_hit": false,
+      "max_rows_requested": 181,
+      "job_result_total_rows": 180,
+      "result_pages_read": 1,
+      "csv_extraction_method": "Paged BigQuery job results serialized to UTF-8 CSV",
+      "view": "walmart-513512.dashboard_mart.v_date_drill_across",
+      "file": "v_date_drill_across.csv",
+      "bytes": 10090,
+      "sha256": "3c92f0af887f0ed0838a1e17fc048d3efa88c1b54fe7312979e2e60bce7f823f",
+      "extracted_rows": 180,
+      "required_rows": 180,
+      "unique_key_columns": [
+        "date_key"
+      ],
+      "schema": [
+        {
+          "name": "sales_date",
+          "bigquery_type": "DATE"
+        },
+        {
+          "name": "date_key",
+          "bigquery_type": "INTEGER"
+        },
+        {
+          "name": "observed_units",
+          "bigquery_type": "INTEGER"
+        },
+        {
+          "name": "reconstructed_sales_lines",
+          "bigquery_type": "INTEGER"
+        },
+        {
+          "name": "reconstructed_receipts",
+          "bigquery_type": "INTEGER"
+        },
+        {
+          "name": "estimated_sales_usd",
+          "bigquery_type": "NUMERIC"
+        },
+        {
+          "name": "simulated_payment_events",
+          "bigquery_type": "INTEGER"
+        },
+        {
+          "name": "simulated_payment_usd",
+          "bigquery_type": "NUMERIC"
+        },
+        {
+          "name": "difference_usd",
+          "bigquery_type": "NUMERIC"
+        }
+      ],
+      "view_definition_sha256": "4165c1da6273ffe13c4dd955c51a566c543176a34cf0a9643500b78e5e8b7b8b",
+      "view_expiration_utc": "2027-01-30T22:37:38.595000+00:00",
+      "deployed_count_rows": 180,
+      "count_verification_job_id": "it3107_dashboard_export_20261201_225507_316130_independent_reconciliation",
+      "extraction_complete": true,
+      "types_and_keys_verified": true,
+      "validated_totals": {
+        "observed_units": 224990,
+        "reconstructed_sales_lines": 188635,
+        "reconstructed_receipts": 72633,
+        "estimated_sales_usd": "470911.46",
+        "simulated_payment_events": 72633,
+        "simulated_payment_usd": "470911.46",
+        "difference_usd": "0",
+        "days_with_difference": 0
+      },
+      "aggregate_validation": "Both facts match independently at every date and all daily differences are zero.",
+      "null_fields_in_csv": 0,
+      "utc_offset": "UTC timestamps"
+    },
+    "v_etl_quality": {
+      "job_id": "it3107_dashboard_export_20261201_225323_041563_v_etl_quality",
+      "statement_type": "SELECT",
+      "query": "SELECT source_name, check_name, observed_count, expected_count, passed\nFROM `walmart-513512.dashboard_mart.v_etl_quality`\nORDER BY source_name, check_name",
+      "query_sha256": "2f466c1905a80678213b34542dc1e447d6dd600696f025b3bd13ddbc22157842",
+      "job_end_utc": "2026-12-01T22:54:15.826000+00:00",
+      "exported_utc": "2026-12-01T22:55:52.839757+00:00",
+      "dry_run_bytes": 16146613,
+      "processed_bytes": 16146613,
+      "billed_bytes": 62914560,
+      "cache_hit": false,
+      "max_rows_requested": 58,
+      "job_result_total_rows": 57,
+      "result_pages_read": 1,
+      "csv_extraction_method": "Paged BigQuery job results serialized to UTF-8 CSV",
+      "view": "walmart-513512.dashboard_mart.v_etl_quality",
+      "file": "v_etl_quality.csv",
+      "bytes": 2678,
+      "sha256": "e9855ad8f50eae987212855cc5f4d11a42be24548f740216a20e880845296932",
+      "extracted_rows": 57,
+      "required_rows": 57,
+      "unique_key_columns": [
+        "source_name",
+        "check_name"
+      ],
+      "schema": [
+        {
+          "name": "source_name",
+          "bigquery_type": "STRING"
+        },
+        {
+          "name": "check_name",
+          "bigquery_type": "STRING"
+        },
+        {
+          "name": "observed_count",
+          "bigquery_type": "INTEGER"
+        },
+        {
+          "name": "expected_count",
+          "bigquery_type": "INTEGER"
+        },
+        {
+          "name": "passed",
+          "bigquery_type": "BOOLEAN"
+        }
+      ],
+      "view_definition_sha256": "74140a6807371f013b653e68e8583479acfa770045a25e0e2e8f9d0bb1e4ebad",
+      "view_expiration_utc": "2027-01-30T22:37:55.916000+00:00",
+      "deployed_count_rows": 57,
+      "count_verification_job_id": "it3107_dashboard_export_20261201_225507_316130_independent_reconciliation",
+      "extraction_complete": true,
+      "types_and_keys_verified": true,
+      "validated_totals": {
+        "checks": 57,
+        "passing_checks": 57,
+        "failed_checks": 0
+      },
+      "aggregate_validation": "Every key and observed and expected value matches the reviewed Dataset v2 contract and independent live quality count.",
+      "null_fields_in_csv": 0,
+      "utc_offset": "UTC timestamps"
+    }
+  },
+  "payment_denominator_examples": {
+    "full_period_all_method_events": 72633,
+    "full_period_by_method": {
+      "cash": 15927,
+      "credit_card": 31496,
+      "debit_card": 18018,
+      "digital_wallet": 7192
+    },
+    "2015-01-01_to_2015-01-07_all_method_events": 2773,
+    "2015-01-01_to_2015-01-07_by_method": {
+      "cash": 631,
+      "credit_card": 1185,
+      "debit_card": 688,
+      "digital_wallet": 269
+    }
+  }
+}
