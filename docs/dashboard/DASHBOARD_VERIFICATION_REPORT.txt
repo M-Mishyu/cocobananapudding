@@ -1,0 +1,93 @@
+IT3107 Walmart dashboard verification report
+
+Google Sheets
+Created a new native workbook named IT3107_Walmart_Dashboard_Data.
+https://docs.google.com/spreadsheets/d/1E_un8I7LdtVGKuJwc9IdDX-HqAbSTT7fZ7NPrOJysj0
+The Drive permission record shows shared=false and one owner permission.
+
+Workbook validation
+All export checksums matched the manifest. Every header and populated cell in the
+native workbook round trip matched its CSV, with date, numeric, currency-format,
+percentage-format, and Boolean values preserved. Native Sheets CellData confirmed
+date, number, currency, percentage, and Boolean formatting or value types.
+
+  v_sales_daily                        180 rows
+  v_product_performance_daily       16,125 rows
+  v_payment_method_mix_daily           720 rows
+  v_date_drill_across                  180 rows
+  v_etl_quality                         57 rows
+
+Workbook KPI and date-window verification
+  224,990 M5 observed units
+  $470,911.46 estimated sales from M5 listed prices
+  72,633 reconstructed receipts
+  72,633 simulated payment events
+  180 reconciled dates with zero daily dollar differences
+  57 distinct passing ETL checks
+  January 1–7, 2015 gives seven sales rows, 8,609 units and $18,724.34 estimated sales.
+  Credit card represents 1,185 of 2,773 in-period simulated events (42.73%).
+  A 2016 date filter returns no rows in the workbook data.
+  Expected top five products by units
+  FOODS_3_090      8,682.0 units
+  FOODS_3_586      8,021.0 units
+  FOODS_3_120      7,889.0 units
+  FOODS_3_252      7,117.0 units
+  FOODS_3_282      6,485.0 units
+
+Data Studio verification, December 2, 2026
+Walmart Sales & Demand Analytics is a new report connected to all five
+worksheets. The sharing dialog showed Restricted access and the owner.
+
+Sales & Payment Analytics
+https://datastudio.google.com/reporting/e561304e-f21d-4435-86c2-78bb66584a1f/page/RVnEG
+The viewer displayed 224,990 M5 observed units, $470,911.46 estimated sales,
+72,633 reconstructed receipts and 72,633 simulated payment events.
+The monthly chart displayed January through June in calendar order. The
+top-five chart displayed the expected M5 product names in rank order.
+The reconciliation table showed 180 dates. Independent checks of the 180
+exported rows found zero daily amount differences and zero receipt/event
+count differences.
+
+The January 1–7, 2015 viewer filter returned 8,609 units, $18,724.34 estimated
+sales, 2,773 reconstructed receipts and 2,773 simulated payment events. The
+reconciliation table showed seven rows and a zero difference for every date.
+The credit-card slice tooltip showed 1,185 events and 42.7%. The exact source
+ratio is 1,185 / 2,773 = 42.73%. The pie uses SUM(simulated_payment_events)
+across all methods in the selected period. Reset restored all four
+full-period KPI values.
+
+Data Quality
+https://datastudio.google.com/reporting/e561304e-f21d-4435-86c2-78bb66584a1f/page/p_xpt99j3t9d
+The scorecard showed 57 total checks. The status table grouped all 57 under
+TRUE and displayed no failed status. The detail table shows observed and
+expected counts, including snapshot completeness. Status is grouped directly
+from the imported passed field because the calculated Boolean scorecards
+returned connector errors.
+
+Slide 8 evidence captured in viewer mode
+  SLIDE_08_SALES_PAYMENT.png
+  SLIDE_08_FILTERED_WEEK.png
+  SLIDE_08_DATA_QUALITY.png
+
+Presentation note
+Data Studio abbreviates long field names in the reconciliation table at the
+captured width. The columns are sales date, estimated sales in USD, simulated
+payments in USD, and the difference in USD.
+
+Scope is Dataset v2, CA_1, 100 selected item series, January 1–June 29, 2015.
+June is partial. Observed units, estimated listed-price value, reconstructed receipts
+and simulated tender data retain their original provenance.
+
+BigQuery, billing and existing reports were unchanged. No data was shared publicly.
+
+Post-refinement viewer regression, December 2, 2026
+
+The existing private report was refined in place. Both viewer pages, restricted
+sharing, the full-period KPI totals, the January 1–7 filter, the filtered
+payment denominator, 180 reconciled dates, and 57 passing ETL checks were
+reverified. Reset restored the full-period view. The reconciliation headers
+are now compact, and their values use USD formatting with two decimals.
+
+See DASHBOARD_REFINEMENT_REPORT.md for the new 2400 × 1800 viewer screenshots,
+the regression figures, and the remaining display limitations. The evidence
+above records the pre-refinement dashboard.

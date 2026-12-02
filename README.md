@@ -2,6 +2,26 @@
 
 This package has the **authentic M5 source files**, the **two unmodified, user-provided assignment notebooks**, and the Assignment 7 workflow brief. It contains everything needed to start a local, reproducible Assignment 6 -> Assignment 7 integration. The **cleaned Assignment 6 daily table has not yet been created** in this package: Codex should generate it through actual Assignment 6 processing.
 
+
+## Walmart Sales & Demand Analytics dashboard
+
+The existing private Google Data Studio report reads five Google Sheets tabs. Each tab holds a verified export from a US BigQuery view in `walmart-513512.dashboard_mart`. The BigQuery views aggregate sales and simulated payment facts separately and reconcile them at the date grain. The report reads the versioned Sheets snapshot, so viewer access uses Google sharing and the dashboard can be viewed without a direct warehouse connection.
+
+[Sales & Payment Analytics](https://datastudio.google.com/reporting/e561304e-f21d-4435-86c2-78bb66584a1f/page/RVnEG) · [Data Quality](https://datastudio.google.com/reporting/e561304e-f21d-4435-86c2-78bb66584a1f/page/p_xpt99j3t9d) · [Restricted workbook](https://docs.google.com/spreadsheets/d/1E_un8I7LdtVGKuJwc9IdDX-HqAbSTT7fZ7NPrOJysj0/edit)
+
+Dataset v2 covers Store CA_1, 100 selected item series, and January 1–June 29, 2015. June is partial. Units are observed in M5. Sales dollars are estimates using weekly listed prices. Receipts are reconstructed, and payment events and amounts are simulated. Reconciliation validates internal consistency of these measures.
+
+The validated dashboard shows **224,990 observed units**, **$470,911.46 estimated sales**, **72,633 reconstructed receipts**, and **72,633 simulated payment events**. All 180 dates reconcile and all 57 ETL checks passed.
+
+To reproduce the dashboard, obtain the five restricted CSVs, verify them with `python scripts/verify_dashboard_exports.py <csv-directory>`, and follow the [build guide](docs/dashboard/DASHBOARD_BUILD_GUIDE.md) and [field mapping](docs/dashboard/DASHBOARD_FIELD_MAPPING.md). Authorized warehouse users can rerun the SELECT-only validation described in the guide. Deployment SQL is preserved separately from reproduction steps.
+
+- [Reviewed mart SQL and validation scripts](sql/dashboard_mart/)
+- [Refinement report and final regression results](docs/dashboard/DASHBOARD_REFINEMENT_REPORT.md)
+- [Deployment and export evidence](docs/dashboard/evidence/)
+- [Final Slide 8 screenshots](docs/dashboard/evidence/slide-08/)
+
+The assignment bundle layout below describes the separately supplied M5 inputs. Dashboard exports and the raw M5 payloads are kept outside Git.
+
 ## Project layout
 
 - `notebooks/cocobananapudding_walmart.ipynb` — original Assignment 6 notebook (preprocessing).

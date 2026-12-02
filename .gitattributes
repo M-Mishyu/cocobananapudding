@@ -6,3 +6,8 @@
 /requirements.txt -text
 /scripts/verify_inputs.py -text
 /assignment/*.pdf binary
+
+# Preserve the deployment and snapshot bytes referenced by the dashboard evidence.
+/sql/dashboard_mart/** -text
+/docs/dashboard/evidence/EXPORT_PROVENANCE_AND_VALIDATION_MANIFEST.json -text whitespace=cr-at-eol
+/docs/dashboard/evidence/SHA256SUMS.txt -text whitespace=cr-at-eol
